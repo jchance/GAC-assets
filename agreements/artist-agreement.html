@@ -1,0 +1,424 @@
+<!doctype html>
+<!--
+  Griffin Arts Council art show artist agreement: print source.
+
+  One US Letter page on the letterhead design. The artist fills in their
+  contact details and the pieces they're entering, then both sides sign.
+
+  The show's name, date, and place are in the .show block below. Change
+  them there for the next show.
+
+  Query options:
+    ?mode=gray   grayscale version for black-and-white laser printers
+
+  Every printed mark stays at least 0.5 in from the paper edge, so office
+  laser printers never clip it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Griffin Arts Council Art Show Artist Agreement</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Rucksack, the brand typeface used on griffinarts.org (Adobe Fonts). -->
+  <link rel="stylesheet" href="https://use.typekit.net/tlc7ffz.css">
+  <style>
+    /* Brand print palette from the logo usage guidelines. */
+    :root {
+      --navy: #162B48;
+      --teal: #00A89C;
+      --coral: #F26A51;
+      --gold: #F9C646;
+      --ink: #162B48;
+      --body-ink: #1a1a1a;
+      --line: #162B48;
+      --tint: #eef6f6;
+    }
+
+    /* Grayscale: solid black text and gray rule steps for mono printers. */
+    .gray {
+      --navy: #000;
+      --teal: #555;
+      --coral: #888;
+      --gold: #b5b5b5;
+      --ink: #000;
+      --body-ink: #000;
+      --line: #000;
+      --tint: #eee;
+    }
+
+    @page { size: letter; margin: 0; }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e9ebee;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      position: relative;
+      width: 8.5in;
+      height: 11in;
+      margin: 0.5in auto;
+      background: #fff;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      font-family: "rucksack", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    @media print {
+      html, body { background: #fff; }
+      .page { margin: 0; box-shadow: none; }
+    }
+
+    /* Header (matches the letterhead, set a little tighter) -------------- */
+
+    .header {
+      position: absolute;
+      top: 0.5in;
+      left: 0.75in;
+      right: 0.75in;
+      height: 0.8in;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .header img {
+      display: block;
+      height: 0.8in;     /* 1.39 in wide, above the 1.25 in print minimum */
+      width: auto;
+    }
+
+    .contact {
+      font-size: 8.5pt;
+      line-height: 1.45;
+      font-weight: 500;
+      font-style: normal;
+      letter-spacing: 0.02em;
+      text-align: right;
+      padding-bottom: 0.02in;
+    }
+
+    .contact .web {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Four-color brand rule under the header. */
+    .rule {
+      position: absolute;
+      top: 1.42in;
+      left: 0.75in;
+      right: 0.75in;
+      height: 3pt;
+      display: flex;
+      gap: 3pt;
+    }
+
+    .rule span { display: block; height: 100%; }
+    .rule .navy  { flex: 10; background: var(--navy); }
+    .rule .teal  { flex: 1;  background: var(--teal); }
+    .rule .coral { flex: 1;  background: var(--coral); }
+    .rule .gold  { flex: 1;  background: var(--gold); }
+
+    /* Footer ------------------------------------------------------------ */
+
+    .footer {
+      position: absolute;
+      left: 0.75in;
+      right: 0.75in;
+      bottom: 0.5in;
+      padding-top: 6pt;
+      border-top: 0.6pt solid var(--navy);
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5pt;
+      line-height: 1.3;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .footer .tagline { font-weight: 300; }
+
+    /* Agreement body ---------------------------------------------------- */
+
+    .body {
+      position: absolute;
+      top: 1.62in;
+      left: 0.75in;
+      right: 0.75in;
+      bottom: 0.82in;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 19pt;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .show {
+      margin: 3pt 0 0;
+      font-size: 10pt;
+      font-weight: 500;
+    }
+
+    .show strong { font-weight: 700; color: var(--teal); }
+    .gray .show strong { color: #000; }
+
+    h2 {
+      margin: 10pt 0 4pt;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .intro, .terms, .closing {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 9.5pt;
+      line-height: 1.38;
+      color: var(--body-ink);
+    }
+
+    .intro { margin: 8pt 0 0; }
+
+    .terms {
+      margin: 0;
+      padding-left: 15pt;
+    }
+
+    .terms li { margin: 0 0 2.5pt; padding-left: 2pt; }
+    .terms li::marker { font-family: "rucksack", sans-serif; font-weight: 700; color: var(--navy); }
+    .terms b { font-family: "rucksack", sans-serif; font-weight: 700; color: var(--ink); }
+
+    /* Fill-in fields: a label sitting under a writing line. */
+    .fields {
+      display: grid;
+      grid-template-columns: 5fr 3fr 4fr;
+      column-gap: 0.2in;
+      row-gap: 0;
+    }
+
+    .field {
+      height: 0.3in;
+      border-bottom: 0.6pt solid var(--line);
+      position: relative;
+    }
+
+    .field span {
+      position: absolute;
+      left: 0;
+      bottom: -10pt;
+      font-size: 7pt;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .fields .field { margin-bottom: 10pt; }
+    .span-2 { grid-column: span 2; }
+
+    /* Pieces table. */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 4pt 6pt;
+      border: 0.6pt solid var(--navy);
+    }
+
+    td {
+      height: 0.24in;
+      border: 0.6pt solid var(--line);
+      padding: 0 6pt;
+      font-size: 9pt;
+    }
+
+    td.num {
+      text-align: center;
+      font-weight: 700;
+      font-size: 8pt;
+      background: var(--tint);
+    }
+
+    td.price { font-weight: 500; }
+    td.sold, th.sold { text-align: center; }
+    td.sold { background: var(--tint); }
+
+    .box {
+      display: inline-block;
+      width: 9pt;
+      height: 9pt;
+      border: 0.6pt solid var(--line);
+      background: #fff;
+      vertical-align: middle;
+    }
+
+    .table-note {
+      margin: 3pt 0 0;
+      font-size: 7.5pt;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .closing { margin: 9pt 0 0; }
+
+    .signatures {
+      margin-top: auto;
+      padding-bottom: 19pt;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 0.35in;
+    }
+
+    .sign-row {
+      display: grid;
+      grid-template-columns: 1fr 0.95in;
+      column-gap: 0.15in;
+    }
+
+    .signatures .field { height: 0.34in; }
+    .signatures h2 { margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <img id="logo"
+           src="../images/logos/Arts%20Council%20Logo%20-%20Color%20Horizontal.svg"
+           alt="Griffin Arts Council">
+      <address class="contact">
+        109 S Hill St, Suite B<br>
+        Griffin, GA 30223<br>
+        hello@griffinarts.org<br>
+        <span class="web">griffinarts.org</span>
+      </address>
+    </header>
+
+    <div class="rule" aria-hidden="true">
+      <span class="navy"></span>
+      <span class="teal"></span>
+      <span class="coral"></span>
+      <span class="gold"></span>
+    </div>
+
+    <main class="body">
+      <h1>Art Show Artist Agreement</h1>
+      <!-- Show details: change these three for the next show. -->
+      <p class="show">
+        <strong>Colors of the Season Art Show</strong> &middot;
+        Saturday, December 12, 2026 &middot;
+        Historic City Hall Fire Bay, Griffin, GA
+      </p>
+
+      <p class="intro">This agreement is between the Griffin Arts Council, Inc. (the GAC) and the artist named below (the Artist) for the show named above.</p>
+
+      <h2>Terms</h2>
+      <ol class="terms">
+        <li><b>Sales.</b> The GAC will sell the Artist&rsquo;s pieces listed below at the show, at the prices the Artist has set, and will collect payment from buyers.</li>
+        <li><b>Commission.</b> The GAC keeps a 20% commission on the sale price of each piece sold. The Artist receives the other 80%.</li>
+        <li><b>Payment.</b> The GAC will pay the Artist for every piece sold within two weeks after the show.</li>
+        <li><b>Ownership.</b> Each piece belongs to the Artist until it is sold.</li>
+        <li><b>Unsold pieces.</b> The Artist will pick up any unsold pieces when the show closes.</li>
+        <li><b>Care of the work.</b> The GAC will handle every piece with care but does not insure the work. The Artist shows it at their own risk.</li>
+      </ol>
+
+      <h2>Artist</h2>
+      <div class="fields">
+        <div class="field"><span>Name</span></div>
+        <div class="field"><span>Phone</span></div>
+        <div class="field"><span>Email</span></div>
+        <div class="field span-2"><span>Mailing address</span></div>
+        <div class="field"><span>Make payment to (if a different name)</span></div>
+      </div>
+
+      <h2>Pieces entered in the show</h2>
+      <table>
+        <colgroup>
+          <col style="width: 0.32in">
+          <col>
+          <col style="width: 1.55in">
+          <col style="width: 1.05in">
+          <col style="width: 0.95in">
+          <col style="width: 0.55in">
+        </colgroup>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Medium</th>
+            <th>Size</th>
+            <th>Price</th>
+            <th class="sold">Sold</th>
+          </tr>
+        </thead>
+        <tbody id="pieces"></tbody>
+      </table>
+      <p class="table-note">The Sold column is for the GAC to mark at the show. If you&rsquo;re entering more than 10 pieces, list the rest on a second copy.</p>
+
+      <p class="closing">By signing, the Artist and the GAC agree to the terms above.</p>
+
+      <div class="signatures">
+        <div>
+          <h2>Artist</h2>
+          <div class="sign-row">
+            <div class="field"><span>Signature</span></div>
+            <div class="field"><span>Date</span></div>
+          </div>
+        </div>
+        <div>
+          <h2>Griffin Arts Council, Inc.</h2>
+          <div class="sign-row">
+            <div class="field"><span>Signature and printed name</span></div>
+            <div class="field"><span>Date</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Griffin Arts Council, Inc. is a 501(c)(3) public charity &middot; EIN 42-5116046</span>
+      <span class="tagline">Igniting creativity. Championing emerging artists.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Ten numbered rows for the pieces table.
+      var rows = "";
+      for (var i = 1; i <= 10; i++) {
+        rows += '<tr><td class="num">' + i + '</td><td></td><td></td><td></td>' +
+                '<td class="price">$</td><td class="sold"><span class="box"></span></td></tr>';
+      }
+      document.getElementById("pieces").innerHTML = rows;
+
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("mode") === "gray") {
+        document.querySelector(".page").classList.add("gray");
+        document.getElementById("logo").src =
+          "../images/logos/Arts%20Council%20Logo%20-%20Grayscale%20Horizontal.svg";
+      }
+    })();
+  </script>
+</body>
+</html>
