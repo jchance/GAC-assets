@@ -49,6 +49,4 @@ A one-page agreement between the Griffin Arts Council, Inc. and each artist sell
 - Nothing prints closer than half an inch to the edge, so printers that can't print to the edge won't clip anything.
 - Use the grayscale file on a black-and-white printer. It switches to the approved grayscale logo and solid black text.
 
-## Updating It for Another Show
-
-The show's name, date, and place are in one marked block near the top of `agreements/artist-agreement.html`. Change them there, start the site with `bundle exec jekyll serve`, and run `script/build-agreements` to rebuild the PDFs and images. The script stops if the agreement runs past one page.
+The steps for updating the agreement for another show are on the [Artist Agreement page in the repository wiki](https://github.com/jchance/GAC-assets/wiki/Artist-Agreement).
