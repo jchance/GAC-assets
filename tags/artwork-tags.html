@@ -88,15 +88,17 @@
 
     .tag {
       position: relative;
-      padding: 0.17in 0.2in 0.14in;
+      padding: 0.15in 0.2in 0.11in;
       display: flex;
       flex-direction: column;
     }
 
+    /* Logo on the left, price and ID stacked on their own lines beside it. */
     .top {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1.25in 1fr;
+      column-gap: 0.18in;
+      align-items: start;
     }
 
     .top img {
@@ -107,8 +109,7 @@
 
     .top .pair {
       display: flex;
-      gap: 0.12in;
-      width: 1.62in;
+      flex-direction: column;
     }
 
     /* Fill-in fields: a label sitting under a writing line. */
@@ -128,8 +129,8 @@
       white-space: nowrap;
     }
 
-    .price { flex: 1.25; height: 0.42in; }
-    .id    { flex: 1;    height: 0.42in; }
+    .price { height: 0.3in; }
+    .id    { height: 0.29in; margin-top: 9pt; }
 
     .price b {
       position: absolute;
@@ -140,8 +141,8 @@
       line-height: 1;
     }
 
-    .title  { margin-top: auto; height: 0.34in; }
-    .artist { margin-top: 9pt;  height: 0.33in; margin-bottom: 9pt; }
+    .title  { margin-top: auto; height: 0.31in; }
+    .artist { margin-top: 9pt;  height: 0.31in; margin-bottom: 9pt; }
   </style>
 </head>
 <body>
