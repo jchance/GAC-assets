@@ -30,9 +30,9 @@ print_pdf() {
     echo "error: Rucksack is not embedded in $out. Is $BASE_URL running?" >&2
     exit 1
   fi
-  # The 10 tags have to stay on one sheet.
-  if [ "$(pdfinfo "$out" | awk '/^Pages:/ {print $2}')" != 1 ]; then
-    echo "error: $out is more than one page." >&2
+  # One page of fronts and one page of backs, for double-sided printing.
+  if [ "$(pdfinfo "$out" | awk '/^Pages:/ {print $2}')" != 2 ]; then
+    echo "error: $out should be 2 pages (fronts, then backs)." >&2
     exit 1
   fi
 }
@@ -47,10 +47,11 @@ print_pdf "$PAGE?cuts=off" "$OUT/$NAME - Color - No Cut Lines.pdf"
 echo "Building proof and share images"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-pdftoppm -r 100 -png -singlefile "$OUT/$NAME - Color.pdf" "$OUT/$NAME - proof"
+pdftoppm -r 100 -png -f 1 -l 1 -singlefile "$OUT/$NAME - Color.pdf" "$OUT/$NAME - proof"
+pdftoppm -r 100 -png -f 2 -l 2 -singlefile "$OUT/$NAME - Color.pdf" "$OUT/$NAME - proof - back"
 
 # 1200x630 link preview image: the top of the sheet on a gray backdrop.
-pdftoppm -png -singlefile -scale-to-x 1040 -scale-to-y -1 "$OUT/$NAME - Color.pdf" "$tmp/share-page"
+pdftoppm -png -f 1 -l 1 -singlefile -scale-to-x 1040 -scale-to-y -1 "$OUT/$NAME - Color.pdf" "$tmp/share-page"
 magick -size 1200x630 xc:'#e9ebee' \
   \( "$tmp/share-page.png" -bordercolor '#d5d9de' -border 1 \) -geometry +80+56 -composite \
   -strip "$OUT/artwork-tags-share.png"
