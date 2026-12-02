@@ -2,9 +2,14 @@
 <!--
   Griffin Arts Council artwork tags: print source.
 
-  One US Letter sheet of 10 tags, 2 across and 5 down. Each tag is
-  3.5 x 2 in, with room to write the title, artist, price, and ID of one
-  piece. Cut on the dashed lines.
+  Two US Letter pages of 10 tags, 2 across and 5 down. Page 1 is the
+  front of each tag, with room to write the price, ID, title, and artist
+  of one piece. Page 2 is the back, with room for the buyer's name, phone,
+  and email. Print double-sided and cut on the dashed lines.
+
+  The grid is centered on the sheet, so the back lines up with the front
+  whichever way the printer flips the paper. Only the front has cut lines,
+  so a slightly off duplex never shows a doubled line.
 
   The grid matches standard 10-up business card sheets (Avery 5371 and
   similar: 0.5 in top margin, 0.75 in side margins, no gaps), so the sheet
@@ -66,7 +71,8 @@
 
     @media print {
       html, body { background: #fff; }
-      .page { margin: 0; box-shadow: none; }
+      .page { margin: 0; box-shadow: none; break-after: page; }
+      .page:last-child { break-after: auto; }
     }
 
     /* 10-up grid: 2 x 5 tags of 3.5 x 2 in, centered on the sheet. */
@@ -84,7 +90,8 @@
     /* Dashed cut lines: the sheet's outer edge plus the lines between tags. */
     .sheet { border-top: 0.5pt dashed var(--cut); border-left: 0.5pt dashed var(--cut); }
     .tag { border-right: 0.5pt dashed var(--cut); border-bottom: 0.5pt dashed var(--cut); }
-    .no-cuts .sheet, .no-cuts .tag { border-color: transparent; }
+    .no-cuts .sheet, .no-cuts .tag,
+    .back .sheet, .back .tag { border-color: transparent; }
 
     .tag {
       position: relative;
@@ -143,20 +150,38 @@
 
     .title  { margin-top: auto; height: 0.31in; }
     .artist { margin-top: 9pt;  height: 0.31in; margin-bottom: 9pt; }
+
+    /* Back: the buyer's details. */
+    .sold {
+      margin: 0;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .buyer  { height: 0.38in; }
+    .phone  { height: 0.38in; margin-top: 9pt; }
+    .email  { height: 0.38in; margin-top: 9pt; margin-bottom: 9pt; }
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="sheet" id="sheet"></div>
+  <div class="page front">
+    <div class="sheet" id="front"></div>
+  </div>
+  <div class="page back">
+    <div class="sheet" id="back"></div>
   </div>
 
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
       var gray = params.get("mode") === "gray";
-      var page = document.querySelector(".page");
-      if (gray) page.classList.add("gray");
-      if (params.get("cuts") === "off") page.classList.add("no-cuts");
+      document.querySelectorAll(".page").forEach(function (page) {
+        if (gray) page.classList.add("gray");
+        if (params.get("cuts") === "off") page.classList.add("no-cuts");
+      });
 
       var logo = "../images/logos/Arts%20Council%20Logo%20-%20" +
                  (gray ? "Grayscale" : "Color") + "%20Horizontal.svg";
@@ -173,9 +198,18 @@
           '<div class="field artist"><span>Artist</span></div>' +
         '</div>';
 
-      var html = "";
-      for (var i = 0; i < 10; i++) html += tag;
-      document.getElementById("sheet").innerHTML = html;
+      var back =
+        '<div class="tag">' +
+          '<p class="sold">Sold to</p>' +
+          '<div class="field buyer" style="margin-top: auto;"><span>Buyer name</span></div>' +
+          '<div class="field phone"><span>Phone</span></div>' +
+          '<div class="field email"><span>Email</span></div>' +
+        '</div>';
+
+      var fronts = "", backs = "";
+      for (var i = 0; i < 10; i++) { fronts += tag; backs += back; }
+      document.getElementById("front").innerHTML = fronts;
+      document.getElementById("back").innerHTML = backs;
     })();
   </script>
 </body>
