@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Build the artwork tag sheet PDFs, proof image, and share image from
+# tags/artwork-tags.html.
+#
+# Start the site first (bundle exec jekyll serve). The page must load over
+# localhost so the Adobe Fonts kit serves Rucksack.
+#
+# Usage: script/build-tags [BASE_URL]   (default http://localhost:4000)
+#
+# Needs Google Chrome, poppler (pdftoppm, pdffonts, pdfinfo), and ImageMagick.
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+BASE_URL="${1:-http://localhost:4000}"
+PAGE="$BASE_URL/tags/artwork-tags.html"
+OUT="images/tags"
+NAME="GAC Artwork Tags"
+CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
+
+mkdir -p "$OUT"
+
+print_pdf() {
+  local url="$1" out="$2"
+  "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
+    --virtual-time-budget=10000 --print-to-pdf="$out" "$url" 2>/dev/null
+  # Fail if the brand font didn't load (Chrome would fall back silently).
+  if ! pdffonts "$out" | grep -q RuckSack; then
+    echo "error: Rucksack is not embedded in $out. Is $BASE_URL running?" >&2
+    exit 1
+  fi
+  # The 10 tags have to stay on one sheet.
+  if [ "$(pdfinfo "$out" | awk '/^Pages:/ {print $2}')" != 1 ]; then
+    echo "error: $out is more than one page." >&2
+    exit 1
+  fi
+}
+
+echo "Building color tags"
+print_pdf "$PAGE" "$OUT/$NAME - Color.pdf"
+echo "Building grayscale tags"
+print_pdf "$PAGE?mode=gray" "$OUT/$NAME - Grayscale.pdf"
+echo "Building color tags without cut lines"
+print_pdf "$PAGE?cuts=off" "$OUT/$NAME - Color - No Cut Lines.pdf"
+
+echo "Building proof and share images"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+pdftoppm -r 100 -png -singlefile "$OUT/$NAME - Color.pdf" "$OUT/$NAME - proof"
+
+# 1200x630 link preview image: the top of the sheet on a gray backdrop.
+pdftoppm -png -singlefile -scale-to-x 1040 -scale-to-y -1 "$OUT/$NAME - Color.pdf" "$tmp/share-page"
+magick -size 1200x630 xc:'#e9ebee' \
+  \( "$tmp/share-page.png" -bordercolor '#d5d9de' -border 1 \) -geometry +80+56 -composite \
+  -strip "$OUT/artwork-tags-share.png"
+
+echo "Done. Files are in $OUT/"
