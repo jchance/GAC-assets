@@ -3,7 +3,7 @@ layout: default
 title: Signs
 parent: Documents
 nav_order: 3
-description: Griffin Arts Council membership table signs for art shows, with print-ready PDFs and editable SVGs for color laser printers.
+description: Griffin Arts Council membership table signs and the 2027 plans poster for art shows, with print-ready PDFs and editable SVGs.
 image:
   path: /images/signs/signs-share.png
   width: 1200
@@ -13,7 +13,7 @@ image:
 
 # Signs
 
-Two signs for the membership table at GAC art shows. Both print on an ordinary color laser printer.
+Signs for the membership table at GAC art shows. The table sign and the card print on an ordinary color laser printer. The 2027 plans poster goes to a print shop.
 
 ## Membership Table Sign
 
@@ -27,6 +27,12 @@ This 8.5 × 5.5 in card lies flat on the table next to the Artist Trading Cards 
 
 ![The Join Today, Pick Your Art card](/images/signs/GAC Pick Your Art Card - proof.png){: style="max-width: 600px; border: 1px solid #d1d5db; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);"}
 
+## 2027 Plans Poster
+
+The 17 × 22 in poster stands next to the membership table sign. It shows people what their support pays for in 2027: shows and events, art classes, art nights, and youth art.
+
+![The Our Plans for 2027 poster](/images/signs/GAC 2027 Plans Poster - proof.png){: style="max-width: 425px; border: 1px solid #d1d5db; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);"}
+
 ## Downloads
 
 | File | Use | Download |
@@ -35,12 +41,15 @@ This 8.5 × 5.5 in card lies flat on the table next to the Artist Trading Cards 
 | GAC Membership Table Sign.svg | Editable in Illustrator, with live text | <a href="/images/signs/GAC Membership Table Sign.svg" download="GAC Membership Table Sign.svg">Download</a> |
 | GAC Pick Your Art Card - 2 per page.pdf | Ready to print, two cards per letter sheet | [Download](/images/signs/GAC Pick Your Art Card - 2 per page.pdf) |
 | GAC Pick Your Art Card.svg | Editable in Illustrator, one card | <a href="/images/signs/GAC Pick Your Art Card.svg" download="GAC Pick Your Art Card.svg">Download</a> |
+| GAC 2027 Plans Poster.pdf | Ready to print, 17 × 22 in | [Download](/images/signs/GAC 2027 Plans Poster.pdf) |
+| GAC 2027 Plans Poster.svg | Editable in Illustrator, with live text | <a href="/images/signs/GAC 2027 Plans Poster.svg" download="GAC 2027 Plans Poster.svg">Download</a> |
 
 ## Printing
 
 - Print at **Actual size** or 100%. "Fit to page" shrinks the sign, and the QR code gets smaller.
 - Nothing prints closer than 0.4 in to the edge, so printers that can't print to the edge won't clip anything.
 - Scan the QR code on your first print with a phone before you print a stack.
+- Have a print shop print the poster at 17 × 22 in on poster or cover stock. Nothing on it prints closer than 0.8 in to the edge, so it doesn't need bleed or trimming.
 
 ## Editing
 
